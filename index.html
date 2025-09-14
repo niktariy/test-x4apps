@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mohave:ital,wght@0,300..700;1,300..700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="header">
+    <div class="header__container">
+      <a href="/" class="logo">
+        <img class="logo__img" src="./assets/images/logo.svg">
+        Containe<sup>TM</sup>
+      </a>
+
+      <button class="burger-menu" id="menu_trigger" aria-label="Open menu" aria-expanded="false">
+        <span class="burger-menu__icon">
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </span>
+      </button>
+
+
+      <div class="collapse" id="collapse_menu">
+        <nav class="header__nav nav" aria-label="Main menu">
+          <a class="nav__item current" href="#main">Main</a>
+          <a class="nav__item" href="#services">Services</a>
+          <a class="nav__item" href="#company">Company</a>
+          <a class="nav__item" href="#partners">Partners</a>
+          <a class="nav__item" href="#cases">Cases</a>
+          <a class="nav__item" href="#contacts">Contacts</a>
+        </nav>
+        <div class="header__actions">
+          <button class="button button--outlined">
+            Login
+          </button>
+          <button class="button">
+            Get in touch
+            <span class="button__icon">
+              <svg width="8" height="10" viewBox="0 0 8 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M8.7424e-05 1.69514C-0.0105493 0.787387 0.947765 0.208316 1.72505 0.65281L7.40897 3.90317C8.18626 4.34766 8.19956 5.48235 7.43291 5.94561L1.82677 9.33316C1.06012 9.79642 0.0885055 9.2408 0.0778687 8.33305L8.7424e-05 1.69514Z"
+                  fill="var(--button-icon-color)" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </header>
+  <main>
+    <h1 class="title">
+      Portable Space
+    </h1>
+    <div class="hero-img-container">
+      <picture>
+        <source type="image/webp" media="(min-width: 1024px)" srcset="
+          assets/images/hero-desktop@1x.webp 1x,
+          assets/images/hero-desktop@2x.webp 2x
+        " />
+
+        <!-- Desktop JPEG (fallback) -->
+        <source type="image/jpeg" media="(min-width: 1024px)" srcset="
+          assets/images/hero-desktop@1x.jpg 1x,
+          assets/images/hero-desktop@2x.jpg 2x
+        " />
+
+        <!-- Mobile WebP -->
+        <source type="image/webp" srcset="
+          assets/images/hero-mobile@1x.webp 1x,
+          assets/images/hero-mobile@2x.webp 2x
+        " />
+
+        <!-- Mobile JPEG (fallback) -->
+        <img src="assets/images/hero-mobile@1x.jpg" srcset="
+          assets/images/hero-mobile@1x.jpg 1x,
+          assets/images/hero-mobile@2x.jpg 2x
+        " alt="Hero banner" width="290" height="312" fetchpriority="high" decoding="async" />
+      </picture>
+
+    </div>
+    <div class="slider">
+      <div class="slide">
+        <div class="transportation-card">
+          <h2 class="transportation-card__title">
+            Unlock Your Brain's <br />Full Potentia
+
+          </h2>
+          <p>
+            Efficient logistics transportation ensures fast and reliable delivery of goods worldwide.
+          </p>
+          <img class="transportation-card__company-logo" src="assets/images/dhl.svg" alt="DHL" width="172" height="24">
+        </div>
+      </div>
+      <div class="slide">
+        <div class="transportation-card">
+          <h2 class="transportation-card__title">
+            Global Support
+          </h2>
+          <p>
+            The largest logistics companies in the world work and cooperate with us
+          </p>
+          <img class="transportation-card__company-logo" src="assets/images/amazon.svg" alt="Amazon" width="125"
+            height="38">
+        </div>
+      </div>
+      <div class="slide">
+        <div class="transportation-card">
+          <h2 class="transportation-card__title">
+            Move Effortlessly <br />in just minutes
+          </h2>
+          <p>
+            Explore a variety of premium products crafted to make life easier and brighter.
+          </p>
+          <img class="transportation-card__company-logo" src="assets/images/fedex.svg" alt="FedEx" width="125"
+            height="38">
+        </div>
+      </div>
+      <div class="slider-pagination">
+        <div class="slider-nav slider-nav--prev"></div>
+        <div class="slider-nav"></div>
+      </div>
+    </div>
+  </main>
+  <div class="backdrop" id="menu_backdrop"></div>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const menuTrigger = document.getElementById("menu_trigger");
+      const collapse = document.getElementById("collapse_menu");
+      const backdrop = document.getElementById("menu_backdrop");
+
+      menuTrigger.addEventListener("click", () => {
+        const isOpen = collapse.classList.toggle("open");
+        backdrop.classList.toggle("visible", isOpen);
+        menuTrigger.setAttribute("aria-expanded", isOpen);
+      });
+
+      // Клик по бэкдропу закрывает меню
+      backdrop.addEventListener("click", () => {
+        collapse.classList.remove("open");
+        backdrop.classList.remove("visible");
+        menuTrigger.setAttribute("aria-expanded", false);
+      });
+    })
+  </script>
+</body>
+
+</html>
