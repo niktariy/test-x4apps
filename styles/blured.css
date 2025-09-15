@@ -1,0 +1,15 @@
+.blured {
+  backdrop-filter: var(--blured-filter);
+  border-radius: var(--blured-border-rad);
+  background: var(--blured-bg-color);
+  border: 1px solid var(--blured-border-color);
+}
+
+.blured--dark {
+  --blured-bg-color: var(--blured-bg-color-dark);
+  --blured-border-color: var(--blured-border-color-dark);
+}
+.blured--light {
+  --blured-bg-color: var(--blured-bg-color-light);
+  --blured-border-color: var(--blured-border-color-light);
+}

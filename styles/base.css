@@ -1,0 +1,71 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --accent-color: #2461fe;
+  --primary-text: #fff;
+  --secondary-text: #80858d;
+  --background: #030303;
+
+  --interaction-bg-color: rgba(255, 255, 255, 0.15);
+
+  --blured-bg-color-dark: rgba(84, 112, 137, 0.15);
+  --blured-border-color-dark: rgba(255, 255, 255, 0.08);
+  --blured-bg-color-light: rgba(255, 255, 255, 0.01);
+  --blured-border-color-light: rgba(255, 255, 255, 0.2);
+  --blured-filter: blur(10px);
+  --blured-border-rad: 5px;
+
+  --header-height: 60px;
+  --header-offset: 10px;
+  --container-offset: 10px;
+
+  @media (width >= 600px) {
+    --header-offset: 20px;
+    --container-offset: 20px;
+  }
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: 'Mohave', sans-serif;
+  color: var(--primary-text);
+  background: var(--background) url('../assets/images/bg-image.jpg') no-repeat;
+  background-position: top center;
+  background-size: 100% auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+:where(button, a):not(:disabled) {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.12s ease;
+}
+
+.container {
+  padding: 0 var(--container-offset);
+  max-width: 100vw;
+  overflow: hidden;
+}
